@@ -2124,11 +2124,70 @@ document.addEventListener('DOMContentLoaded', function () {
         );
     }
 
+    function getTimezoneFromLocation(location) {
+        if (!location) return 'America/New_York';
+        const loc = String(location).toUpperCase();
+        if (loc.indexOf('CA') >= 0 || loc.indexOf('CALIFORNIA') >= 0) return 'America/Los_Angeles';
+        if (loc.indexOf('WA') >= 0 || loc.indexOf('WASHINGTON') >= 0 && loc.indexOf('DC') < 0) return 'America/Los_Angeles';
+        if (loc.indexOf('OR') >= 0 || loc.indexOf('OREGON') >= 0) return 'America/Los_Angeles';
+        if (loc.indexOf('NV') >= 0 || loc.indexOf('NEVADA') >= 0) return 'America/Los_Angeles';
+        if (loc.indexOf('AZ') >= 0 || loc.indexOf('ARIZONA') >= 0) return 'America/Phoenix';
+        if (loc.indexOf('MT') >= 0 || loc.indexOf('MONTANA') >= 0) return 'America/Denver';
+        if (loc.indexOf('CO') >= 0 || loc.indexOf('COLORADO') >= 0) return 'America/Denver';
+        if (loc.indexOf('WY') >= 0 || loc.indexOf('WYOMING') >= 0) return 'America/Denver';
+        if (loc.indexOf('UT') >= 0 || loc.indexOf('UTAH') >= 0) return 'America/Denver';
+        if (loc.indexOf('NM') >= 0 || loc.indexOf('NEW MEXICO') >= 0) return 'America/Denver';
+        if (loc.indexOf('ND') >= 0 || loc.indexOf('NORTH DAKOTA') >= 0) return 'America/Chicago';
+        if (loc.indexOf('SD') >= 0 || loc.indexOf('SOUTH DAKOTA') >= 0) return 'America/Chicago';
+        if (loc.indexOf('NE') >= 0 || loc.indexOf('NEBRASKA') >= 0) return 'America/Chicago';
+        if (loc.indexOf('KS') >= 0 || loc.indexOf('KANSAS') >= 0) return 'America/Chicago';
+        if (loc.indexOf('OK') >= 0 || loc.indexOf('OKLAHOMA') >= 0) return 'America/Chicago';
+        if (loc.indexOf('TX') >= 0 || loc.indexOf('TEXAS') >= 0) return 'America/Chicago';
+        if (loc.indexOf('MN') >= 0 || loc.indexOf('MINNESOTA') >= 0) return 'America/Chicago';
+        if (loc.indexOf('IA') >= 0 || loc.indexOf('IOWA') >= 0) return 'America/Chicago';
+        if (loc.indexOf('MO') >= 0 || loc.indexOf('MISSOURI') >= 0) return 'America/Chicago';
+        if (loc.indexOf('AR') >= 0 || loc.indexOf('ARKANSAS') >= 0) return 'America/Chicago';
+        if (loc.indexOf('LA') >= 0 || loc.indexOf('LOUISIANA') >= 0) return 'America/Chicago';
+        if (loc.indexOf('WI') >= 0 || loc.indexOf('WISCONSIN') >= 0) return 'America/Chicago';
+        if (loc.indexOf('IL') >= 0 || loc.indexOf('ILLINOIS') >= 0) return 'America/Chicago';
+        if (loc.indexOf('MS') >= 0 || loc.indexOf('MISSISSIPPI') >= 0) return 'America/Chicago';
+        if (loc.indexOf('AL') >= 0 || loc.indexOf('ALABAMA') >= 0) return 'America/Chicago';
+        if (loc.indexOf('KY') >= 0 || loc.indexOf('KENTUCKY') >= 0) return 'America/Chicago';
+        if (loc.indexOf('TN') >= 0 || loc.indexOf('TENNESSEE') >= 0) return 'America/Chicago';
+        if (loc.indexOf('MI') >= 0 || loc.indexOf('MICHIGAN') >= 0) return 'America/Detroit';
+        if (loc.indexOf('IN') >= 0 || loc.indexOf('INDIANA') >= 0) return 'America/Indiana/Indianapolis';
+        if (loc.indexOf('OH') >= 0 || loc.indexOf('OHIO') >= 0) return 'America/New_York';
+        if (loc.indexOf('PA') >= 0 || loc.indexOf('PENNSYLVANIA') >= 0) return 'America/New_York';
+        if (loc.indexOf('NY') >= 0 || loc.indexOf('NEW YORK') >= 0) return 'America/New_York';
+        if (loc.indexOf('NJ') >= 0 || loc.indexOf('NEW JERSEY') >= 0) return 'America/New_York';
+        if (loc.indexOf('CT') >= 0 || loc.indexOf('CONNECTICUT') >= 0) return 'America/New_York';
+        if (loc.indexOf('RI') >= 0 || loc.indexOf('RHODE ISLAND') >= 0) return 'America/New_York';
+        if (loc.indexOf('MA') >= 0 || loc.indexOf('MASSACHUSETTS') >= 0) return 'America/New_York';
+        if (loc.indexOf('VT') >= 0 || loc.indexOf('VERMONT') >= 0) return 'America/New_York';
+        if (loc.indexOf('NH') >= 0 || loc.indexOf('NEW HAMPSHIRE') >= 0) return 'America/New_York';
+        if (loc.indexOf('ME') >= 0 || loc.indexOf('MAINE') >= 0) return 'America/New_York';
+        if (loc.indexOf('DE') >= 0 || loc.indexOf('DELAWARE') >= 0) return 'America/New_York';
+        if (loc.indexOf('MD') >= 0 || loc.indexOf('MARYLAND') >= 0) return 'America/New_York';
+        if (loc.indexOf('DC') >= 0 || loc.indexOf('WASHINGTON DC') >= 0) return 'America/New_York';
+        if (loc.indexOf('VA') >= 0 || loc.indexOf('VIRGINIA') >= 0) return 'America/New_York';
+        if (loc.indexOf('WV') >= 0 || loc.indexOf('WEST VIRGINIA') >= 0) return 'America/New_York';
+        if (loc.indexOf('NC') >= 0 || loc.indexOf('NORTH CAROLINA') >= 0) return 'America/New_York';
+        if (loc.indexOf('SC') >= 0 || loc.indexOf('SOUTH CAROLINA') >= 0) return 'America/New_York';
+        if (loc.indexOf('GA') >= 0 || loc.indexOf('GEORGIA') >= 0) return 'America/New_York';
+        if (loc.indexOf('FL') >= 0 || loc.indexOf('FLORIDA') >= 0) return 'America/New_York';
+        if (loc.indexOf('HI') >= 0 || loc.indexOf('HAWAII') >= 0) return 'Pacific/Honolulu';
+        if (loc.indexOf('AK') >= 0 || loc.indexOf('ALASKA') >= 0) return 'America/Anchorage';
+        if (loc.indexOf('SOUTH AFRICA') >= 0) return 'Africa/Johannesburg';
+        if (loc.indexOf('AUSTRALIA') >= 0) return 'Australia/Melbourne';
+        return 'America/New_York';
+    }
+
     function updateTrackingStatusByDate(data) {
         if (!data || !data.timeline || data.timeline.length === 0) {
             return data;
         }
 
+        const timezone = getTimezoneFromLocation(data.toLocation);
         const today = new Date();
         today.setHours(0, 0, 0, 0);
 
@@ -2138,7 +2197,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         for (let i = timeline.length - 1; i >= 0; i--) {
             const event = timeline[i];
-            const eventDate = parseUsDateTimeInZone(event.date, 'America/New_York');
+            const eventDate = parseUsDateTimeInZone(event.date, timezone);
             if (eventDate) {
                 eventDate.setHours(0, 0, 0, 0);
                 if (eventDate <= today) {
