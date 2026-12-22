@@ -2124,6 +2124,55 @@ document.addEventListener('DOMContentLoaded', function () {
         );
     }
 
+    function updateTrackingStatusByDate(data) {
+        if (!data || !data.timeline || data.timeline.length === 0) {
+            return data;
+        }
+
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+
+        const timeline = data.timeline;
+        let latestEvent = null;
+        let latestEventDate = null;
+
+        for (let i = timeline.length - 1; i >= 0; i--) {
+            const event = timeline[i];
+            const eventDate = parseUsDateTimeInZone(event.date, 'America/New_York');
+            if (eventDate) {
+                eventDate.setHours(0, 0, 0, 0);
+                if (eventDate <= today) {
+                    latestEvent = event;
+                    latestEventDate = eventDate;
+                    break;
+                }
+            }
+        }
+
+        if (latestEvent) {
+            const title = latestEvent.title;
+            if (title === 'DELIVERED') {
+                data.status = 'delivered';
+                data.deliveryStatus = 'Delivered';
+            } else if (title === 'OUT FOR DELIVERY') {
+                data.status = 'out-for-delivery';
+                data.deliveryStatus = 'Out For Delivery';
+                data.outForDeliveryToday = true;
+            } else if (title === 'DELIVERY EXCEPTION') {
+                data.status = 'exception';
+                data.deliveryStatus = 'Delivery Exception';
+            } else if (title === 'LABEL CREATED') {
+                data.status = 'label-created';
+                data.deliveryStatus = 'Label Created';
+            } else {
+                data.status = 'in-transit';
+                data.deliveryStatus = 'In Transit';
+            }
+        }
+
+        return data;
+    }
+
     function displayTrackingResults(trackingNumber, data, preferredView) {
         lastShownTrackingNumber = trackingNumber;
 
@@ -2143,6 +2192,8 @@ document.addEventListener('DOMContentLoaded', function () {
         showResultsPanel();
         window.scrollTo(0, 0);
         syncBackToTop();
+
+        data = updateTrackingStatusByDate(data);
 
         const progressed = applyScanTimelineProgress(
             applyOutForDeliveryTodayScan(resolveTrackingDataForDisplay(data))
