@@ -573,5 +573,52 @@ window.__FEDEX_TRACKING_DATA__ = {
         "date": "11/19/2026 7:40 AM"
       }
     ]
+  },
+  "775203916483": {
+    "status": "in-transit",
+    "deliveryStatus": "In Transit",
+    "serviceType": "FedEx Ground",
+    "estimatedDelivery": "Wednesday, 12/23/2026 by end of day",
+    "deliveryTime": "9:00 PM",
+    "sender": "John A. Smith",
+    "receiver": "Patrick Cavanaugh",
+    "packageContent": "Winning Package",
+    "signatureRequired": true,
+    "fromLocation": "WASHINGTON, DC, USA",
+    "toLocation": "78 SHEEP DAVIS RD LOT 4, PEMBROKE, NH 03275, USA",
+    "statusNearPlace": "Pembroke, NH",
+    "labelCreatedDate": "12/21/2026",
+    "timeline": [
+      {
+        "title": "LABEL CREATED",
+        "location": "FROM WASHINGTON, DC, USA",
+        "date": "12/21/2026 9:30 AM"
+      },
+      {
+        "title": "PACKAGE RECEIVED BY FEDEX",
+        "location": "WASHINGTON, DC",
+        "date": "12/21/2026 2:15 PM"
+      },
+      {
+        "title": "IN TRANSIT",
+        "location": "LANDOVER, MD",
+        "date": "12/21/2026 5:45 PM"
+      },
+      {
+        "title": "IN TRANSIT",
+        "location": "NEW YORK, NY",
+        "date": "12/22/2026 8:20 AM"
+      },
+      {
+        "title": "IN TRANSIT",
+        "location": "BOSTON, MA",
+        "date": "12/22/2026 3:10 PM"
+      },
+      {
+        "title": "OUT FOR DELIVERY",
+        "location": "78 SHEEP DAVIS RD LOT 4, PEMBROKE, NH 03275, USA",
+        "date": "12/23/2026 7:45 AM"
+      }
+    ]
   }
 };
