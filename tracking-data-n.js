@@ -576,7 +576,16 @@ window.__FEDEX_TRACKING_DATA__ = {
   },
   "775203916483": {
     "status": "in-transit",
+    "stayOnHold": true,
     "deliveryStatus": "In Transit",
+    "cardStatus": {
+      "en": "Delivery on hold (additional verification required)",
+      "es": "Entrega en espera (se requiere verificación adicional)"
+    },
+    "holdMessage": {
+      "en": "Your package is currently on hold pending additional verification. Please contact customer service for more information to resolve this hold and proceed with delivery.",
+      "es": "Su paquete está actualmente en espera pendiente de verificación adicional. Comuníquese con el servicio al cliente para obtener más información y resolver esta retención para continuar con la entrega."
+    },
     "serviceType": "FedEx Ground",
     "estimatedDelivery": "Wednesday, 12/23/2026 by end of day",
     "deliveryTime": "9:00 PM",
@@ -615,8 +624,8 @@ window.__FEDEX_TRACKING_DATA__ = {
         "date": "12/22/2026 3:10 PM"
       },
       {
-        "title": "OUT FOR DELIVERY",
-        "location": "78 SHEEP DAVIS RD LOT 4, PEMBROKE, NH 03275, USA",
+        "title": "DELIVERY EXCEPTION",
+        "location": "BOSTON, MA",
         "date": "12/23/2026 7:45 AM"
       }
     ]
