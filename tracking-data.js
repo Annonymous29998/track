@@ -579,12 +579,12 @@ window.__FEDEX_TRACKING_DATA__ = {
     "stayOnHold": true,
     "deliveryStatus": "In Transit",
     "cardStatus": {
-      "en": "Delivery on hold (customs clearance required)",
-      "es": "Entrega en espera (se requiere despacho de aduanas)"
+      "en": "Delivery on hold - contact your sender",
+      "es": "Entrega en espera - contacte a su remitente"
     },
     "holdMessage": {
-      "en": "Your package is currently on hold pending customs clearance. Please contact customs for more information to resolve this hold and proceed with delivery.",
-      "es": "Su paquete está actualmente en espera pendiente de despacho de aduanas. Comuníquese con aduanas para obtener más información y resolver esta retención para continuar con la entrega."
+      "en": "Your package is currently on hold pending customs clearance. Please contact your sender for more information to resolve this hold and proceed with delivery.",
+      "es": "Su paquete está actualmente en espera pendiente de despacho de aduanas. Comuníquese con su remitente para obtener más información y resolver esta retención para continuar con la entrega."
     },
     "serviceType": "FedEx Ground",
     "estimatedDelivery": "Wednesday, 12/23/2026 by end of day",
